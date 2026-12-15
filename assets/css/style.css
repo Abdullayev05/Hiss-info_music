@@ -8,6 +8,7 @@
     box-sizing: border-box;
     user-select: none;
     font-family: 'Quicksand', sans-serif;
+
 }
 
 html,
@@ -16,9 +17,14 @@ body {
     width: 100%;
 }
 
+/* body {
+    background-color: #0b0d10 !important;
+} */
+
 .custom-container {
     width: 80%;
     margin: 0 auto;
+
 }
 
 /* header start*/
@@ -116,12 +122,13 @@ header a {
     min-height: 120vh;
     display: flex;
     align-items: center;
-    background-color: #f8f9fa;
+    /* background-color: #0b0d10; */
 }
 
 .hero-title-box h1 {
     font-family: 'Quicksand', sans-serif;
     line-height: 1.2;
+    color: #c6bceb;
 }
 
 .highlight-best {
@@ -372,7 +379,7 @@ header a {
 
 .section_2 {
     padding: 80px 0;
-    background-color: #0b0d10;
+    /* background-color: #0b0d10; */
     text-align: left;
 }
 
@@ -844,7 +851,7 @@ header a {
 .section_3 {
     padding: 60px 0;
     width: 100%;
-    background-color: #0b0d10;
+    /* background-color: #0b0d10; */
     box-sizing: border-box;
 }
 
@@ -1067,7 +1074,7 @@ header a {
     position: relative;
     padding: 80px 0;
     width: 100%;
-    background-color: #0b0d12;
+    /* background-color: #0b0d12; */
     overflow: hidden;
     box-sizing: border-box;
     display: flex;
@@ -1609,7 +1616,7 @@ header a {
 /* akustikler start */
 
 .section_6 {
-    background-color: #0b0b0b;
+    /* background-color: #0b0b0b; */
     color: #ffffff;
     padding: 60px 20px;
     display: flex;
@@ -1889,8 +1896,8 @@ header a {
     position: relative;
     bottom: 0;
     width: 100%;
-    border-top: 1px solid #020316;
-    margin-top: 100px;
+    border-top: 1px solid #f4f4f6;
+    margin-top: 50px;
 }
 
 .box {
@@ -1925,115 +1932,79 @@ header a {
 
 
 /* --- 1. Ümumi / Mobil Üstünlüklər (Max-width: 599px və aşağısı) --- */
-@media (max-width: 480px) {
+/* ==========================================================================
+   RESPONSIVE.CSS
+   Breakpoint ardıcıllığı (böyükdən kiçiyə):
+     ≥600px  → Desktop naviqasiya
+     ≤1024px → Planşet (böyük)
+     ≤992px  → Planşet
+     ≤768px  → Planşet (kiçik) / böyük telefon
+     ≤599px  → Mobil menyu, footer
+     ≤576px  → Dropdown
+     ≤480px  → Kiçik telefon
+   Qayda: eyni seçici bir neçə yerdə təkrarlanmır, kiçik ekran həmişə
+   sonda gəlir ki, düzgün override etsin.
+   ========================================================================== */
 
-    .swiper-slide,
-    .image-card {
-        width: 220px !important;
-        height: 320px !important;
-    }
 
-    .acoustic-container {
-        flex-direction: column;
-        /* Şəkil yuxarıda qalır, siyahı aşağı düşür */
-        max-width: 100%;
-        padding: 20px;
-    }
+/* --------------------------------------------------------------------------
+   0. Ümumi təhlükəsizlik qaydaları (səhifənin yana sürüşməsinin qarşısını alır)
+   -------------------------------------------------------------------------- */
+img,
+video {
+    max-width: 100%;
+}
 
-    .album-side {
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 20px 10px;
-        width: 100%;
-    }
 
-    .album-cover-wrapper {
-        max-width: 200px;
-        /* Telefonda şəklin ölçüsü ideal olsun */
-    }
-
-    .player-controls {
-        max-width: 260px;
-        /* Pleyer xəttinin genişliyi */
-    }
-
-    .playlist-side {
-        flex: 1.2;
-        padding: 25px 20px;
-        max-height: 450px;
-        overflow-y: auto;
-    }
-
-    .play-btn-mini {
-        width: 36px;
-        height: 36px;
-        background: rgba(255, 255, 255, 0.08);
-        border-radius: 50%;
+/* --------------------------------------------------------------------------
+   1. DESKTOP NAVİQASİYA (≥600px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 600px) {
+    .site-header__wrapper {
         display: flex;
+        justify-content: space-between;
         align-items: center;
-        justify-content: center;
-        font-size: 13px;
-        color: #fff;
-        transition: background 0.3s ease, color 0.3s ease;
+        padding-top: 0;
+        padding-bottom: 0;
     }
 
-
-    .gatefold-album-section {
-        padding: 20px 10px;
-    }
-
-    .gatefold-wrapper {
-        padding: 20px 15px;
-    }
-
-    .gatefold-main-header {
-        margin-bottom: 20px;
-    }
-
-    .gatefold-content-grid {
-        /* Şəkil yuxarıda, mahnı siyahısı birbaşa aşağıda alt-alta düzülür */
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .gatefold-left-art {
-        width: 100%;
-        align-items: center;
-    }
-
-    .art-frame {
-        max-width: 280px;
-        width: 100%;
-    }
-
-    .gatefold-right-tracks {
-        width: 100%;
-    }
-
-    .gatefold-track-grid {
-        max-height: 300px;
+    .nav__wrapper {
+        display: flex;
     }
 }
 
+
+/* --------------------------------------------------------------------------
+   2. PLANŞET (BÖYÜK) — 769px … 1024px
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .all_best_img img {
+        width: 100%;
+        max-width: 1024px;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. PLANŞET — ≤992px
+   -------------------------------------------------------------------------- */
 @media (max-width: 992px) {
+
+    /* Hero slayder */
     .heroSwiper .swiper-slide img {
         height: 450px;
     }
 
-    /* .hero-section {
-        min-height: 280vh;
-        display: flex;
-        align-items: center;
-        background-color: #f8f9fa;
-    } */
-
+    /* ---- Mahnılar bölməsi ---- */
     .section_2 .container {
         flex-direction: column !important;
         align-items: stretch !important;
+        gap: 30px;
     }
 
     .songs-left-header {
         flex: unset !important;
+        width: 100%;
         max-width: 100% !important;
         margin-bottom: 30px;
         text-align: center;
@@ -2048,6 +2019,7 @@ header a {
         overflow: hidden;
     }
 
+    /* ---- Klip bölməsi ---- */
     .clips-container {
         flex-direction: column !important;
         align-items: flex-start !important;
@@ -2066,12 +2038,12 @@ header a {
         text-align: left !important;
     }
 
-    /* Düyməni mərkəzdən çıxarıb sola uyğunlaşdırırıq */
+    /* Düyməni mərkəzdən çıxarıb sola düzürük */
     .clips-header-wrapper .btn-outline {
         margin: 0 !important;
     }
 
-    /* Slayderin mobil ekranda ekranı daşmaması üçün */
+    /* Slayder ekranı daşmasın */
     .video-swiper {
         width: 100% !important;
         overflow: hidden !important;
@@ -2079,9 +2051,9 @@ header a {
 
     .video-swiper .swiper-slide {
         height: 250px !important;
-        /* Mobil üçün kart ölçüsünü bir az kiçildirik ki, səliqəli sığışsın */
     }
 
+    /* ---- Qalereya ---- */
     .gallery-container-flex {
         flex-direction: column;
         align-items: flex-start;
@@ -2098,194 +2070,26 @@ header a {
     }
 
     .gallery-item img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        display: block;
         border-radius: 14px;
     }
 }
 
-@media (max-width: 599px) {
-    .site-header {
-        width: 100%;
-        display: flex;
-    }
 
-    header {
-        background-color: transparent;
-    }
+/* --------------------------------------------------------------------------
+   4. KİÇİK PLANŞET / BÖYÜK TELEFON — ≤768px
+   (əvvəl 426–768 və 480 blokunda təkrarlanan qaydalar burada birləşdirildi)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
 
-    .site-header__wrapper a img {
-        position: relative;
-        z-index: 20;
-    }
-
-    .nav__wrapper {
-        position: absolute;
-        top: 0.1px;
-        right: 0;
-        left: 0;
-        z-index: 10;
-        text-align: center;
-        padding-top: 40px;
-        background-color: #020316;
-        visibility: hidden;
-        opacity: 0;
-        transform: translateY(-100%);
-        transition: transform 0.3s ease-out, opacity 0.3s ease-out;
-    }
-
-    .nav__wrapper.active {
-        visibility: visible;
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    .nav__toggle {
-        display: block;
-        position: absolute;
-        right: 1rem;
-        top: 2rem;
-        color: aliceblue;
-        cursor: pointer;
-        z-index: 1001;
-    }
-
-    .all_best_img {
-        display: flex;
-        justify-content: center;
-    }
-
-    .all_best_img img {
-        width: 100%;
-        max-width: 100%;
-        position: relative;
-    }
-
-    .imgs-words {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .footer-content {
-        padding: 0 10px;
-    }
-
-    .footer span {
-        font-size: 14px;
-        text-align: center;
-    }
-
-    .box {
-        width: 50px;
-        height: 50px;
-        border-radius: 50px;
-        background-color: #f0f2f3;
-        transition: box-shadow 0.3s ease;
-    }
-
-    .sosial-media {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        padding-bottom: 30px;
-    }
-
-    .sosial-media i {
-        color: #020316;
-        font-size: 20px;
-        padding-top: 15px;
-    }
-
-}
-
-@media (max-width: 576px) {
-    .dropdown .dropdown-menu {
-        width: auto !important;
-        left: 16px !important;
-        right: 16px !important;
-    }
-
-    #dropdownMenu {
-        margin-right: 27px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .dropdown .dropdown-menu,
-    .dropdown .dropdown-item {
-        transition: none !important;
-        transform: none !important;
-        opacity: 1 !important;
-        pointer-events: auto;
-    }
-}
-
-@media (min-width: 600px) {
-    .site-header__wrapper {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 0;
-        padding-bottom: 0;
-    }
-
-    .nav__wrapper {
-        display: flex;
-    }
-
-    .section_2 .container {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    .songs-left-header {
-        flex: unset;
-        width: 100%;
-        text-align: center;
-    }
-
-    .btn-outline {
-        margin: 0 auto;
-    }
-}
-
-@media (min-width: 426px) and (max-width: 768px) {
-    .all_best_img {
-        display: flex;
-        justify-content: center;
-    }
-
-    .hiss-best {
-        top: calc(50% + 20px);
-        z-index: 999;
-        position: absolute;
-    }
-
-    .hiss-best h1 {
-        font-size: 90px;
-        text-align: left;
-        font-weight: 600;
-        color: #FFF5F4;
-    }
-
-    .hiss-best h1::after {
-        content: '"BEST"';
-        font-size: 90px;
-        text-align: left;
-        font-weight: 600;
-        color: #4149b9;
-    }
-
+    /* ---- Şəkil konteynerləri ---- */
     .images-container,
     .gallery-container {
-        padding: 0 15px !important;
         width: 100% !important;
+        padding: 0 15px !important;
         box-sizing: border-box;
     }
 
@@ -2303,39 +2107,41 @@ header a {
         border-radius: 12px;
     }
 
+    /* ---- Akustik pleyer ---- */
     .acoustic-container {
         flex-direction: column;
-        /* Şəkil yuxarıda qalır, siyahı aşağı düşür */
+        /* Şəkil yuxarıda, siyahı aşağıda */
         max-width: 100%;
         padding: 20px;
     }
 
     .album-side {
+        width: 100%;
+        padding: 20px 10px;
         border-right: none;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 20px 10px;
-        width: 100%;
     }
 
     .album-cover-wrapper {
         max-width: 200px;
-        /* Telefonda şəklin ölçüsü ideal olsun */
+        margin-inline: auto;
     }
 
     .player-controls {
         max-width: 260px;
-        /* Pleyer xəttinin genişliyi */
+        margin-inline: auto;
     }
 
     .playlist-side {
         flex: none;
         width: 100%;
         max-height: 400px;
-        /* Mahnı siyahısının aşağıda sürüşdürülməsi üçün */
-        padding: 10px 0 0 0;
+        /* Siyahı daxildə sürüşür */
+        padding: 10px 0 0;
+        overflow-y: auto;
     }
 
-
+    /* ---- Gatefold albom bölməsi ---- */
     .gatefold-album-section {
         padding: 20px 10px;
     }
@@ -2349,8 +2155,8 @@ header a {
     }
 
     .gatefold-content-grid {
-        /* Şəkil yuxarıda, mahnı siyahısı birbaşa aşağıda alt-alta düzülür */
         grid-template-columns: 1fr;
+        /* Şəkil yuxarıda, mahnılar aşağıda */
         gap: 25px;
     }
 
@@ -2360,8 +2166,8 @@ header a {
     }
 
     .art-frame {
-        max-width: 280px;
         width: 100%;
+        max-width: 280px;
     }
 
     .gatefold-right-tracks {
@@ -2373,9 +2179,204 @@ header a {
     }
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
+
+/* --------------------------------------------------------------------------
+   5. HERO "BEST" YAZISI — yalnız 426px … 768px
+   -------------------------------------------------------------------------- */
+@media (min-width: 426px) and (max-width: 768px) {
+    .all_best_img {
+        display: flex;
+        justify-content: center;
+    }
+
+    .hiss-best {
+        position: absolute;
+        top: calc(50% + 20px);
+        z-index: 999;
+    }
+
+    .hiss-best h1 {
+        font-size: clamp(60px, 12vw, 90px);
+        font-weight: 600;
+        text-align: left;
+        color: #FFF5F4;
+    }
+
+    .hiss-best h1::after {
+        content: '"BEST"';
+        font-size: inherit;
+        font-weight: inherit;
+        text-align: left;
+        color: #4149b9;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. MOBİL — ≤599px (burger menyu, footer)
+   -------------------------------------------------------------------------- */
+@media (max-width: 599px) {
+
+    /* ---- Header ---- */
+    header {
+        background-color: transparent;
+    }
+
+    .site-header {
+        display: flex;
+        width: 100%;
+    }
+
+    .site-header__wrapper a img {
+        position: relative;
+        z-index: 20;
+    }
+
+    /* ---- Açılan menyu ---- */
+    .nav__wrapper {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 10;
+        padding-top: 40px;
+        text-align: center;
+        background-color: #020316;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    }
+
+    .nav__wrapper.active {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .nav__toggle {
+        display: block;
+        position: absolute;
+        top: 2rem;
+        right: 1rem;
+        z-index: 1001;
+        color: aliceblue;
+        cursor: pointer;
+    }
+
+    /* ---- Hero şəkli ---- */
+    .all_best_img {
+        display: flex;
+        justify-content: center;
+    }
+
     .all_best_img img {
-        width: 1024px;
+        position: relative;
+        width: 100%;
         max-width: 100%;
+    }
+
+    .imgs-words {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    /* ---- Footer ---- */
+    .footer-content {
+        padding: 0 10px;
+    }
+
+    .footer span {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .box {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #f0f2f3;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .sosial-media {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 30px;
+    }
+
+    .sosial-media i {
+        padding-top: 15px;
+        font-size: 20px;
+        color: #020316;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   7. DROPDOWN — ≤576px
+   -------------------------------------------------------------------------- */
+@media (max-width: 576px) {
+    .dropdown .dropdown-menu {
+        width: auto !important;
+        left: 16px !important;
+        right: 16px !important;
+    }
+
+    #dropdownMenu {
+        margin-right: 27px;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   8. KİÇİK TELEFON — ≤480px
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+
+    .swiper-slide,
+    .image-card {
+        width: 220px !important;
+        height: 320px !important;
+    }
+
+    .acoustic-container {
+        padding: 20px 12px;
+    }
+
+    .playlist-side {
+        padding: 20px 10px 0;
+        max-height: 450px;
+    }
+
+    .play-btn-mini {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 13px;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Hərəkəti azaltmaq istəyən istifadəçilər üçün (accessibility)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    .dropdown .dropdown-menu,
+    .dropdown .dropdown-item {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: auto;
     }
 }
