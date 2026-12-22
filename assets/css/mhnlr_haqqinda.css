@@ -248,7 +248,31 @@ header a {
     line-height: 1.9;
     animation: open .3s ease-out
 }
+.song-details details[open] p::-webkit-scrollbar {
+    width: 6px;
+}
 
+.song-details details[open] p::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 18px 0; /* yuxarı və aşağıdan boşluq */
+}
+
+.song-details details[open] p::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--pink), #c9697d);
+    border-radius: 10px;
+}
+
+.song-details details[open] p::-webkit-scrollbar-thumb:hover {
+    background: var(--pink);
+}
+
+/* Firefox üçün */
+@supports not selector(::-webkit-scrollbar) {
+    .song-details details[open] p {
+        scrollbar-width: thin;
+        scrollbar-color: var(--pink) transparent;
+    }
+}
 @keyframes open {
     from {
         opacity: 0;
