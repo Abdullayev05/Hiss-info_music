@@ -246,6 +246,7 @@ header a {
     background: var(--card);
     font-size: 15px;
     line-height: 1.9;
+    text-align: left;
     animation: open .3s ease-out
 }
 .song-details details[open] p::-webkit-scrollbar {
