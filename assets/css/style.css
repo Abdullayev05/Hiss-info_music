@@ -783,6 +783,7 @@ header a {
 }
 
 /* ========== KLİPLƏR ========== */
+/* ========== KLİPLƏR ========== */
 .section_4 {
     position: relative;
     display: flex;
@@ -858,13 +859,6 @@ header a {
     margin-bottom: 12px;
 }
 
-.clips-header-wrapper .clips-desc {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 25px;
-}
-
 .clips-header-wrapper .btn-outline {
     padding: 12px 26px;
     background-color: rgba(0, 0, 0, 0.4);
@@ -875,59 +869,9 @@ header a {
     background-color: #e50914;
 }
 
-.clips-nav-buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.custom-play-btn {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 0, 13, 0.678);
-    border-radius: 50%;
-    color: #ffffffb0;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    cursor: pointer;
-    z-index: 5;
-    transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.custom-play-btn svg {
-    margin-left: 3px;
-}
-
-.video-prev,
-.video-next {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(20, 23, 31, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    color: #ffffff;
-    backdrop-filter: blur(6px);
-    cursor: pointer;
-    transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-.video-prev:hover,
-.video-next:hover {
-    background: #e50914;
-    border-color: #e50914;
-}
-
 .video-swiper {
     width: 100%;
+    min-width: 0;
     padding: 10px 0 20px;
     overflow: hidden;
 }
@@ -973,18 +917,42 @@ header a {
     overflow: hidden;
 }
 
-.video-swiper video {
+.clip-card video {
     position: relative;
+    z-index: 1;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 1;
+    cursor: pointer;
 }
 
-.clip-card video {
-    position: relative;
-    z-index: 10;
-    pointer-events: auto !important;
+.custom-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 0, 13, 0.678);
+    border-radius: 50%;
+    color: #ffffffb0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    z-index: 20;
+    transition: opacity 0.3s ease, background 0.3s ease;
+}
+
+.custom-play-btn svg {
+    margin-left: 3px;
+}
+
+.clip-thumb.playing .custom-play-btn {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .clip-info {
@@ -1766,12 +1734,13 @@ header a {
 }
 
 /* Mobil və planşet header menyusu */
-/* Mobil və planşet header menyusu */
 @media (max-width: 1100px) {
     header,
     header.scrolled {
         top: 0;
         padding: 0;
+        /* background: var(--bg, #000000); */
+        /* border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.14)); */
     }
 
     header img {
@@ -1798,7 +1767,7 @@ header a {
         position: relative;
         z-index: 1001;
         padding: 8px;
-        color: #fff0f0;
+        color: var(--text, #fff0f0);
         cursor: pointer;
     }
 
@@ -1806,16 +1775,15 @@ header a {
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 0;                 /* qara fon ən yuxarıdan başlayır */
+        top: 100%;
         left: 0;
         right: 0;
-        z-index: 10;            /* logo və X düyməsi üstdə qalır */
-        max-height: 100vh;
+        max-height: 80vh;
         overflow-y: auto;
-        padding: 90px 12px 12px; /* yazılar logonun altından başlayır */
+        padding: 12px;
         text-align: center;
-        background: #000;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        background: var(--bg, #000000);
+        border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.14));
         opacity: 0;
         visibility: hidden;
         transform: translateY(-10px);
