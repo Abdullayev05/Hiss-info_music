@@ -1,0 +1,21 @@
+/* Yumşaq effektlər: style.css və Bootstrap-dan SONRA qoşulmalıdır */
+html.lenis { scroll-behavior: auto !important; }
+
+.reveal-hidden { opacity: 0; }
+
+/* Fon şəkli və kliplərin fonu yumşaq dəyişsin */
+.clips-bg-overlay img { transition: opacity .9s ease; }
+
+/* Hover hərəkətləri daha rəvan */
+.song-card,
+.clip-card {
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1), border-color .6s ease, box-shadow .6s ease;
+}
+
+.gallery-item img { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+.gallery-item:hover img { scale: 1.06; }
+
+/* Bölmələr arasında sərt rəng keçidi olmasın */
+.gatefold-album-section {
+    background: linear-gradient(180deg, #0b0d10, #0b1320 18%, #0b1320 82%, #0b0d10);
+}

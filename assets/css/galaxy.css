@@ -1,0 +1,11 @@
+.galaxy-btn { position: fixed; left: 20px; bottom: 20px; z-index: 1500; padding: 14px 22px; border: 0; border-radius: 40px; color: #fff; cursor: pointer;
+    background: linear-gradient(120deg, #4149b9, #7b2ff7, #e50914); background-size: 200%; box-shadow: 0 0 28px #7b2ff7aa; animation: flow 5s ease infinite alternate; }
+body.has-mini .galaxy-btn { bottom: 130px; }
+@keyframes flow { to { background-position: 100%; } }
+.galaxy { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+    overflow: hidden; color: #fff; background: radial-gradient(ellipse at center, #171138, #04040a 70%); }
+.galaxy canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.galaxy button { border: 1px solid #fff3; border-radius: 30px; padding: 10px 18px; background: #fff1; color: #fff; cursor: pointer; }
+.galaxy .g-exit { position: absolute; top: 18px; right: 18px; }
+.galaxy .g-hint { position: absolute; top: 24px; left: 20px; max-width: 60%; color: #fff9; font-size: 13px; }
+.galaxy .g-bar { position: absolute; bottom: 24px; left: 50%; translate: -50% 0; display: flex; gap: 14px; align-items: center; white-space: nowrap; }

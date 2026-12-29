@@ -1,0 +1,17 @@
+.hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s; pointer-events: none; }
+.hero-video.ready { opacity: 1; }
+body .hero-section.has-video::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, #0b0d1066, #0b0d1033 50%, #0b0d10); }
+body .hero-section.has-video .hero-title-box { position: relative; z-index: 2; }
+
+.song-card { cursor: pointer; }
+.spot { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 70px 20px; border: 0; overflow: auto; color: #fff; background: #07080d; }
+.spot[open] { display: flex; align-items: safe center; justify-content: center; flex-wrap: wrap; gap: 50px; animation: spot-in .5s cubic-bezier(.22,1,.36,1); }
+@keyframes spot-in { from { opacity: 0; scale: 1.08; } }
+.spot-bg { position: fixed; inset: -80px; background-size: cover; background-position: center; filter: blur(60px) brightness(.45) saturate(1.6); }
+.spot-cover { position: relative; width: min(420px, 80vw); aspect-ratio: 1; object-fit: cover; border-radius: 26px; box-shadow: 0 40px 80px #000c; }
+.spot-info { position: relative; text-align: center; min-width: 260px; }
+.spot-info h2 { font-size: clamp(38px, 7vw, 80px); margin-bottom: 24px; }
+.spot button { position: relative; margin: 6px; padding: 13px 28px; border: 1px solid #fff5; border-radius: 40px; background: #fff1; color: #fff; cursor: pointer; transition: .3s; }
+.spot button:hover { background: #e50914; border-color: #e50914; }
+.spot .spot-close { position: fixed; top: 16px; right: 16px; }

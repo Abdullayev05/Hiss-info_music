@@ -1,0 +1,25 @@
+.hub-btn { position: fixed; left: 20px; bottom: 20px; z-index: 1500; width: 54px; height: 54px; border: 0; border-radius: 50%;
+    color: #fff; font-size: 24px; cursor: pointer; background: linear-gradient(135deg, #4149b9, #e50914); box-shadow: 0 8px 24px #000a; }
+body.has-mini .hub-btn { bottom: 130px; }
+.hub { width: min(520px, 94vw); max-height: 86vh; margin: auto; padding: 24px; overflow-y: auto; color: #fff;
+    background: #10141f; border: 1px solid #fff2; border-radius: 24px; }
+.hub::backdrop { background: #000b; backdrop-filter: blur(8px); }
+.hub h3 { margin: 22px 0 10px; font-size: 17px; color: #9aa2ff; }
+.hub input[type=search] { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #fff2; background: #0b0d10; color: #fff; }
+.hub button { margin: 4px; padding: 9px 14px; border: 1px solid #fff2; border-radius: 30px; background: #fff1; color: #fff; cursor: pointer; transition: .3s; }
+.hub button:hover, .hub button.on { background: #e50914; }
+.hub label { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.hub label input { flex: 1; accent-color: #e50914; }
+body.quiz .mini { visibility: hidden; }
+
+.concert { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0;
+    background: #05060a; color: #fff; text-align: center; overflow: hidden; }
+.concert[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.concert img { width: min(55vmin, 420px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; z-index: 1; animation: turn2 18s linear infinite; }
+.concert h2 { font-size: clamp(24px, 6vw, 52px); z-index: 1; }
+.concert button { position: absolute; top: 20px; right: 20px; z-index: 2; background: #fff2; color: #fff; border: 0; border-radius: 30px; padding: 10px 18px; }
+.concert::before { content: ''; position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; filter: blur(60px);
+    background: radial-gradient(circle, #4149b988, #b31b1b44 40%, transparent 65%); animation: beat 2.4s ease-in-out infinite; }
+@keyframes turn2 { to { rotate: 360deg; } }
+@keyframes beat { 50% { scale: 1.2; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .concert img, .concert::before { animation: none; } }

@@ -1,0 +1,55 @@
+/* Yuxarıdakı scroll xətti */
+.scroll-line {
+    position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 2000;
+    background: linear-gradient(90deg, #4149b9, #e50914);
+    transform-origin: left; transform: scaleX(0); pointer-events: none;
+}
+
+/* Yuxarı qayıt düyməsi */
+.to-top {
+    position: fixed; right: 20px; bottom: 20px; z-index: 1500;
+    width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.2); background: rgba(16,20,31,.8); color: #fff;
+    opacity: 0; visibility: hidden; transition: .4s;
+}
+.to-top.show { opacity: 1; visibility: visible; }
+.to-top:hover { background: #e50914; }
+
+/* Siçanı izləyən işıq */
+.glow {
+    position: fixed; top: -200px; left: -200px; width: 400px; height: 400px; z-index: 999;
+    border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(circle, rgba(65,73,185,.22), transparent 70%);
+    transition: translate .35s ease-out; translate: -999px -999px;
+}
+
+/* "BEST" yazısında axan rəng */
+.highlight-best {
+    background: linear-gradient(90deg, #4149b9, #9aa2ff, #e50914, #4149b9);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 7s linear infinite;
+}
+@keyframes shine { to { background-position: 300% 0; } }
+
+/* Hero şəkillərində yavaş yaxınlaşma */
+.heroSwiper img { animation: zoom 12s ease-in-out infinite alternate; }
+@keyframes zoom { to { scale: 1.12; } }
+
+/* Şəkil böyütmə pəncərəsi */
+.gallery-item { cursor: zoom-in; }
+.lightbox {
+    position: fixed; inset: 0; margin: auto; border: 0; padding: 0;
+    background: transparent; max-width: 92vw; max-height: 90vh; overflow: visible;
+}
+.lightbox[open] { animation: pop .35s ease; }
+.lightbox::backdrop { background: rgba(5,7,12,.92); backdrop-filter: blur(8px); }
+.lightbox img { display: block; max-width: 92vw; max-height: 85vh; border-radius: 14px; }
+.lightbox button {
+    position: fixed; width: 46px; height: 46px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.12); color: #fff; font-size: 24px; cursor: pointer;
+}
+.lightbox .lb-close { top: 16px; right: 16px; }
+.lightbox .lb-prev { left: 12px; top: 50%; }
+.lightbox .lb-next { right: 12px; top: 50%; }
+@keyframes pop { from { opacity: 0; scale: .92; } }

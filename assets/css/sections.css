@@ -1,0 +1,52 @@
+/* Menyu: altdan açılan xətt */
+header .nav__item a { position: relative; }
+header .nav__item a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px;
+    background: linear-gradient(90deg, #4149b9, #e50914); scale: 0 1; transition: scale .4s; }
+header .nav__item a:hover::after { scale: 1 1; }
+
+/* Hero: şimal işığı, dəyişən yazı, aşağı ox */
+.hero-section { position: relative; isolation: isolate; }
+.hero-section::before { content: ''; position: absolute; inset: 0; z-index: -1; filter: blur(60px);
+    background: radial-gradient(circle at 20% 40%, #4149b955, transparent 40%), radial-gradient(circle at 75% 60%, #b31b1b44, transparent 40%);
+    animation: aurora 10s ease-in-out infinite alternate; }
+@keyframes aurora { to { translate: 6% -5%; scale: 1.15; } }
+.typed { min-height: 1.6em; margin-top: 18px; color: #cfd3ff; font-size: 22px; }
+.typed::after { content: '|'; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.scroll-hint { position: absolute; bottom: 30px; left: 50%; font-size: 30px; color: #fff8; animation: bob 1.6s ease-in-out infinite alternate; }
+@keyframes bob { to { translate: 0 12px; } }
+
+/* Mahnılar: çalan kart */
+.song-card.playing { border-color: #e50914; box-shadow: 0 0 34px #e5091488; }
+.bars { display: none; position: absolute; top: 14px; right: 14px; z-index: 3; height: 24px; gap: 3px; align-items: flex-end; }
+.bars i { width: 4px; height: 100%; background: #fff; transform-origin: bottom; animation: eq .7s ease-in-out infinite alternate; }
+.bars i:nth-child(2) { animation-delay: -.3s; }
+.bars i:nth-child(3) { animation-delay: -.5s; }
+.playing .bars { display: flex; }
+@keyframes eq { from { transform: scaleY(.2); } }
+
+/* Şəkillər: rəngə keçid və parıltı */
+.gallery-item img { filter: grayscale(.8); transition: filter .7s, scale .8s; }
+.gallery-item:hover img { filter: none; }
+.gallery-item::after { content: ''; position: absolute; inset: 0; pointer-events: none; translate: -110% 0;
+    background: linear-gradient(110deg, transparent 35%, #fff5 50%, transparent 65%); transition: translate .9s; }
+.gallery-item:hover::after { translate: 110% 0; }
+.slideshow { margin-top: 12px; cursor: pointer; }
+
+/* Kliplər: kinoteatr rejimi */
+body > section, body > header, body > footer { transition: opacity .8s; }
+body.cinema > section:not(.section_4), body.cinema > header, body.cinema > footer { opacity: .15; }
+
+/* Albom: üz qabığından gələn fon */
+.gatefold-album-section { position: relative; isolation: isolate; overflow: hidden; }
+.album-ambient { position: absolute; inset: -60px; z-index: -1; background-size: cover; background-position: center; filter: blur(60px) saturate(1.6); opacity: .35; transition: background-image .8s; }
+
+/* Akustiklər: uçuşan notlar */
+.note { position: fixed; z-index: 1200; pointer-events: none; color: #ff7a7a; font-size: 24px; }
+
+/* Footer: nəhəng HISS yazısı */
+.mega { overflow: hidden; text-align: center; font-size: 26vw; line-height: 1; letter-spacing: .04em; color: transparent; -webkit-text-stroke: 1px #ffffff44;
+    background: linear-gradient(90deg, transparent, #7b2ff7, #e50914, transparent) no-repeat; background-size: 50% 100%;
+    -webkit-background-clip: text; background-clip: text; animation: sweep 6s linear infinite; }
+@keyframes sweep { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-section::before, .mega, .scroll-hint, .bars i { animation: none; } }
