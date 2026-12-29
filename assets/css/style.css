@@ -1921,16 +1921,16 @@ header a {
     }
 
     header .nav__wrapper .nav__item>a,
-    header .nav__wrapper .dropdown-toggle {
-        display: flex !important;
-        justify-content: space-between;
-        width: 100%;
-        height: 62px;
-        line-height: 62px !important;
-        padding: 0 4px !important;
-        font-size: 24px !important;
-        border-radius: 0 !important;
-    }
+header .nav__wrapper .dropdown-toggle {
+    display: flex !important;
+    justify-content: space-between;
+    width: 100%;
+    height: 44px;          /* 62px idi */
+    line-height: 44px !important; /* 62px idi */
+    padding: 0 4px !important;
+    font-size: 14px !important;   /* istəsən 24px saxla, istəsən kiçilt */
+    border-radius: 0 !important;
+}
 
     header .nav__wrapper .nav__item>a:active {
         color: #ff4d5a !important;
