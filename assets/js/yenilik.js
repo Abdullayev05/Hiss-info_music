@@ -93,7 +93,7 @@
     avto: () => {
       if (timer) return stop();
       auto.setAttribute('aria-pressed', true);
-      timer = setInterval(() => text.scrollTop += 1, 55);
+      timer = setInterval(() => text.scrollTop += 1, 35);
     }
   };
   box.onclick = e => {
