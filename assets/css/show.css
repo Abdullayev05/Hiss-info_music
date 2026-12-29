@@ -1,9 +1,38 @@
-.hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s; pointer-events: none; }
+body { transition: background-color 1.2s; }
+
+/* Bütün bölmələr eyni üslubda */
+.section_2, .section_3, .section_6 { position: relative; isolation: isolate; overflow: clip; }
+body .gatefold-album-section { background: transparent; }
+.songs-left-header h2, .gallery-left-header .gallery-title, .clips-header-wrapper .clips-title, body .gatefold-main-header h2, body .section_6 > h2 {
+    font-size: clamp(38px, 6vw, 68px); letter-spacing: -.01em; text-transform: none; line-height: 1.05;
+    background: linear-gradient(100deg, #fff 20%, #ff6b8b 55%, #8d7bff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Arxada sürüşən nəhəng sözlər */
+.bigword { position: absolute; top: 0; left: 0; z-index: -1; white-space: nowrap; pointer-events: none;
+    font-size: 18vw; line-height: 1; color: transparent; -webkit-text-stroke: 1px #ffffff1c; }
+
+/* Bölmələr arasında işıqlı ayırıcı */
+.beam { height: 1px; max-width: 1100px; margin: 0 auto; background: linear-gradient(90deg, transparent, #ff6b8b, #8d7bff, transparent);
+    box-shadow: 0 0 24px 2px #8d7bff88; scale: 0 1; transition: scale 1.4s cubic-bezier(.22,1,.36,1); }
+.beam.on { scale: 1 1; }
+
+/* Hero video fon */
+.hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity 1.5s; pointer-events: none; }
 .hero-video.ready { opacity: 1; }
 body .hero-section.has-video::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(180deg, #0b0d1066, #0b0d1033 50%, #0b0d10); }
 body .hero-section.has-video .hero-title-box { position: relative; z-index: 2; }
 
+/* Telefonda kompüterdəki kimi qalsın, sadəcə hündürlüyü normallaşsın */
+@media (max-width: 768px) {
+    body .hero-section.has-video {
+        min-height: auto !important;
+        height: 52svh;
+        max-height: 460px;
+    }
+}
+
+/* Mahnı vitrini */
 .song-card { cursor: pointer; }
 .spot { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 70px 20px; border: 0; overflow: auto; color: #fff; background: #07080d; }
 .spot[open] { display: flex; align-items: safe center; justify-content: center; flex-wrap: wrap; gap: 50px; animation: spot-in .5s cubic-bezier(.22,1,.36,1); }
@@ -15,3 +44,5 @@ body .hero-section.has-video .hero-title-box { position: relative; z-index: 2; }
 .spot button { position: relative; margin: 6px; padding: 13px 28px; border: 1px solid #fff5; border-radius: 40px; background: #fff1; color: #fff; cursor: pointer; transition: .3s; }
 .spot button:hover { background: #e50914; border-color: #e50914; }
 .spot .spot-close { position: fixed; top: 16px; right: 16px; }
+
+@media (prefers-reduced-motion: reduce) { .bigword { display: none; } .beam { scale: 1 1; } }
