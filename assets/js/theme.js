@@ -2,11 +2,11 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const parts = [
         ['.hero-section', null, '#0b0d10'],
-        ['.section_2', 'MAHNILAR', '#140a14'],
-        ['.section_3', 'ŞƏKİLLƏR', '#081320'],
+        ['.section_2', null, '#140a14'],
+        ['.section_3', null, '#081320'],
         ['.section_4', null, '#0b0d12'],
         ['.gatefold-album-section', null, '#0a1526'],
-        ['.section_6', 'AKUSTİK', '#170808']
+        ['.section_6', null, '#170808']
     ].map(([sel, word, color]) => ({ el: document.querySelector(sel), word, color }))
         .filter((p) => p.el);
 
