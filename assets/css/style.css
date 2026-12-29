@@ -1944,8 +1944,15 @@ header a {
     header .nav__wrapper .dropdown-toggle {
         justify-content: flex-start !important;
         gap: 6px;
+         opacity: 0;
+        transform: translateX(50px);
+        transition: opacity 0.25s, transform 0.3s;
     }
-
+  header .nav__wrapper.active .dropdown-toggle {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.4s 0.45s, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.45s;
+    }
     header .nav__wrapper .dropdown-toggle::after {
         margin-left: 0;
     }
