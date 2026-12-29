@@ -249,13 +249,15 @@ header a {
     text-align: left;
     animation: open .3s ease-out
 }
+
 .song-details details[open] p::-webkit-scrollbar {
     width: 6px;
 }
 
 .song-details details[open] p::-webkit-scrollbar-track {
     background: transparent;
-    margin: 18px 0; /* yuxarı və aşağıdan boşluq */
+    margin: 18px 0;
+    /* yuxarı və aşağıdan boşluq */
 }
 
 .song-details details[open] p::-webkit-scrollbar-thumb {
@@ -274,6 +276,7 @@ header a {
         scrollbar-color: var(--pink) transparent;
     }
 }
+
 @keyframes open {
     from {
         opacity: 0;
@@ -316,7 +319,7 @@ header a {
 
 /* planşet və telefon */
 @media (max-width: 1100px) {
- header img:not(.nav__wrapper img) {
+    header img:not(.nav__wrapper img) {
         position: fixed !important;
         top: 15px !important;
         left: 30px !important;
@@ -328,16 +331,34 @@ header a {
         z-index: 2000;
     }
 
+    header .nav__wrapper .dropdown-toggle {
+        justify-content: flex-start !important;
+        gap: 6px;
+    }
+
+    header .nav__wrapper .dropdown-toggle::after {
+        margin-left: 0;
+    }
+
     /* loqo və düymə fixed olduğu üçün header hündürlüyünü saxlayır */
     header .site-header__wrapper {
         min-height: 78px;
     }
+
     /* blur söndürülür, əks halda menyu tam ekran açılmır */
-    header, header.scrolled { backdrop-filter: none; }
+    header,
+    header.scrolled {
+        backdrop-filter: none;
+    }
 
-    html:has(.nav__wrapper.active) { overflow: hidden; }
+    html:has(.nav__wrapper.active) {
+        overflow: hidden;
+    }
 
-    header img { position: relative; z-index: 20; }
+    header img {
+        position: relative;
+        z-index: 20;
+    }
 
     /* ---- Hamburger / X ---- */
     header .nav__toggle {
@@ -358,7 +379,9 @@ header a {
         transition: background .35s, border-color .35s, transform .2s;
     }
 
-    header .nav__toggle > * { display: none !important; }
+    header .nav__toggle>* {
+        display: none !important;
+    }
 
     header .nav__toggle::before,
     header .nav__toggle::after {
@@ -371,9 +394,19 @@ header a {
         transition: top .35s, width .35s, transform .45s cubic-bezier(.68, -.55, .27, 1.55);
     }
 
-    header .nav__toggle::before { top: 17px; width: 20px; }
-    header .nav__toggle::after  { top: 25px; width: 12px; }
-    header .nav__toggle:active  { transform: scale(.9); }
+    header .nav__toggle::before {
+        top: 17px;
+        width: 20px;
+    }
+
+    header .nav__toggle::after {
+        top: 25px;
+        width: 12px;
+    }
+
+    header .nav__toggle:active {
+        transform: scale(.9);
+    }
 
     header:has(.nav__wrapper.active) .nav__toggle {
         background: var(--pink);
@@ -388,7 +421,9 @@ header a {
         transform: rotate(45deg);
     }
 
-    header:has(.nav__wrapper.active) .nav__toggle::after { transform: rotate(-45deg); }
+    header:has(.nav__wrapper.active) .nav__toggle::after {
+        transform: rotate(-45deg);
+    }
 
     /* ---- Menyu: düymədən dairə kimi yayılır ---- */
     header .nav__wrapper {
@@ -427,46 +462,61 @@ header a {
     }
 
     /* ---- Linklər bir-bir sürüşüb gəlir ---- */
-    header :is(ul.nav__wrapper, .nav__wrapper ul:not(.dropdown-menu)) > li {
+    header :is(ul.nav__wrapper, .nav__wrapper ul:not(.dropdown-menu))>li {
         border-bottom: 1px solid var(--line);
         opacity: 0;
         transform: translateX(50px);
         transition: opacity .25s, transform .3s;
     }
 
-    header :is(ul.nav__wrapper.active, .nav__wrapper.active ul:not(.dropdown-menu)) > li {
+    header :is(ul.nav__wrapper.active, .nav__wrapper.active ul:not(.dropdown-menu))>li {
         opacity: 1;
         transform: none;
         transition: opacity .4s var(--d, .2s), transform .5s cubic-bezier(.2, .9, .3, 1.2) var(--d, .2s);
     }
 
-    header .nav__wrapper li:nth-child(2) { --d: .26s; }
-    header .nav__wrapper li:nth-child(3) { --d: .32s; }
-    header .nav__wrapper li:nth-child(4) { --d: .38s; }
-    header .nav__wrapper li:nth-child(5) { --d: .44s; }
-    header .nav__wrapper li:nth-child(n+6) { --d: .5s; }
+    header .nav__wrapper li:nth-child(2) {
+        --d: .26s;
+    }
 
-    header .nav__wrapper .nav__item > a,
+    header .nav__wrapper li:nth-child(3) {
+        --d: .32s;
+    }
+
+    header .nav__wrapper li:nth-child(4) {
+        --d: .38s;
+    }
+
+    header .nav__wrapper li:nth-child(5) {
+        --d: .44s;
+    }
+
+    header .nav__wrapper li:nth-child(n+6) {
+        --d: .5s;
+    }
+
+   header .nav__wrapper .nav__item>a,
     header .nav__wrapper #dropdownMenuLink {
         display: flex;
         align-items: center;
         justify-content: space-between;
         width: 100%;
-        height: 62px;
+        height: 44px;          /* 62px idi */
+        line-height: 44px;     /* əlavə edildi */
         padding: 0 8px !important;
-        font-size: 24px;
+        font-size: 14px;       /* 24px idi */
         border-radius: 12px;
     }
 
     /* ---- Sosial menyu içəridə açılır ---- */
-    header .nav__wrapper .dropdown-menu.show {
+      header .nav__wrapper .dropdown-menu.show {
         position: static !important;
         inset: auto !important;
         transform: none !important;
         flex-wrap: wrap;
         justify-content: center;
         width: 100%;
-        margin: 0 0 14px;
+        margin: 0 0 8px;       /* 14px idi */
     }
 }
 

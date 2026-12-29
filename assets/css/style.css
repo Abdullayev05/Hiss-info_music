@@ -1762,7 +1762,7 @@ header a {
 
 /* Mobil və planşet header menyusu */
 @media (max-width: 1100px) {
-   header img:not(.nav__wrapper img) {
+    header img:not(.nav__wrapper img) {
         position: fixed !important;
         top: 15px !important;
         left: 30px !important;
@@ -1778,6 +1778,7 @@ header a {
     header .site-header__wrapper {
         min-height: 78px;
     }
+
     /* blur header-dən çıxarılır, əks halda menyu tam ekran açılmır */
     header.scrolled {
         backdrop-filter: none !important;
@@ -1921,16 +1922,19 @@ header a {
     }
 
     header .nav__wrapper .nav__item>a,
-header .nav__wrapper .dropdown-toggle {
-    display: flex !important;
-    justify-content: space-between;
-    width: 100%;
-    height: 44px;          /* 62px idi */
-    line-height: 44px !important; /* 62px idi */
-    padding: 0 4px !important;
-    font-size: 14px !important;   /* istəsən 24px saxla, istəsən kiçilt */
-    border-radius: 0 !important;
-}
+    header .nav__wrapper .dropdown-toggle {
+        display: flex !important;
+        justify-content: space-between;
+        width: 100%;
+        height: 44px;
+        /* 62px idi */
+        line-height: 44px !important;
+        /* 62px idi */
+        padding: 0 4px !important;
+        font-size: 14px !important;
+        /* istəsən 24px saxla, istəsən kiçilt */
+        border-radius: 0 !important;
+    }
 
     header .nav__wrapper .nav__item>a:active {
         color: #ff4d5a !important;
@@ -1938,7 +1942,12 @@ header .nav__wrapper .dropdown-toggle {
 
     /* ---- Dropdown menyunun içində, altda açılır ---- */
     header .nav__wrapper .dropdown-toggle {
-        align-items: center;
+        justify-content: flex-start !important;
+        gap: 6px;
+    }
+
+    header .nav__wrapper .dropdown-toggle::after {
+        margin-left: 0;
     }
 
     header .nav__wrapper .dropdown-menu.show {
